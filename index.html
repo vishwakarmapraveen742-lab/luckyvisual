@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUCKY VISUALS | Every Frame Tells a Story.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--card:#0e0e11;--gold:#d4af37;--hi:#f8e7a1;--neon:#35e0ff;--text:#eee9dc}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Manrope,sans-serif}
+[hidden]{display:none!important}
+h1,h2,.logo{font-family:Cinzel,serif}h2{font-size:1.6rem;color:var(--hi);margin-bottom:18px}
+a{color:var(--hi)}section{padding:56px 18px;max-width:1080px;margin:auto}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:14px 18px;background:#050506ee;border-bottom:1px solid #d4af3744}
+nav a{text-decoration:none;font-weight:600}
+.logo{font-size:clamp(2.2rem,11vw,5.5rem);font-weight:800;line-height:1.15;background:linear-gradient(105deg,#c9ccd3 0 30%,#fff 38%,var(--gold) 46%,var(--hi) 50%,#a8811f 62%,#e8eaef 80%,#8d929c);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 4s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #d4af3766)}
+.logo span{display:inline-block}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.tag{letter-spacing:.08em;animation:rise 1s .6s both}
+#intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;padding:20px;transition:opacity .7s;overflow:hidden}
+#intro.done{opacity:0;pointer-events:none}
+#intro button{position:absolute;right:16px;bottom:24px}
+#intro i{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:var(--hi);box-shadow:0 0 8px var(--gold);animation:float 3s linear infinite}
+@keyframes float{to{transform:translateY(-100vh);opacity:0}}
+.hero{text-align:center;padding-top:80px}.hero p{max-width:600px;margin:14px auto}
+.btn{display:inline-block;border:1px solid var(--gold);background:none;color:var(--hi);padding:12px 20px;border-radius:4px;font:600 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover{box-shadow:0 0 18px #35e0ff66;border-color:var(--neon)}
+.gold{background:linear-gradient(120deg,#a8811f,var(--hi),var(--gold));color:#000}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid #d4af3766;border-radius:8px;padding:22px}
+.price{font:800 2rem Cinzel,serif;color:var(--gold);margin:6px 0 14px}
+.offer{border-color:var(--neon)}
+.ph{aspect-ratio:16/9;display:grid;place-items:center;background:radial-gradient(#1d1a10,#000);color:#aaa;border-radius:4px;margin-bottom:10px}
+video{width:100%;aspect-ratio:16/9;background:#000}
+form{display:grid;gap:12px;max-width:600px}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;background:#000;border:1px solid #555;border-radius:4px;color:var(--text);padding:12px;font:16px Manrope,sans-serif}
+footer{text-align:center;padding:40px 18px 100px;border-top:1px solid #d4af3744}
+#wa{position:fixed;right:16px;bottom:16px;z-index:6;border-radius:40px;background:#128c4a;color:#fff;border:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro"><h1 class="logo">LUCKY VISUALS</h1><p class="tag">Every Frame Tells a Story.</p><button class="btn" id="skip">Skip intro</button></div>
+
+<div id="site">
+<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#offers">Offers</a><a href="#portfolio">Portfolio</a><a href="#book">Book</a><a href="#contact">Contact</a></nav>
+<section class="hero" id="home">
+<div class="logo">LUCKY VISUALS</div><p class="tag">Every Frame Tells a Story.</p>
+<p>A professional video editing studio for reels, weddings, product ads, business promotions and YouTube. Send your raw footage and we shape it into a finished story.</p>
+<div class="row"><a class="btn gold" href="#services">Explore Services</a><a class="btn" href="#book">Book Now</a><a class="btn" href="https://wa.me/917400643059" target="_blank" rel="noopener">WhatsApp Us</a></div>
+</section>
+<section id="services"><h2>Price menu</h2><div class="grid" id="cards"></div></section>
+<section id="offers"><h2>Special offers</h2><div class="grid">
+<div class="card offer"><h3>Book 10 reels, get 1 reel free</h3><p>Choose a reel service and set the quantity to 11. You pay for 10.</p></div>
+<div class="card offer"><h3>Refer a new client, earn 10% commission</h3><p>Commission is payable after the referred client's order is successfully paid. Ask them to enter your name and number when booking.</p></div>
+</div></section>
+<section id="portfolio"><h2>Portfolio</h2><div class="grid" id="work"></div></section>
+<section id="book"><h2>Book your video</h2>
+<form id="form">
+<label>Editing service<select name="service" required></select></label>
+<label>Quantity<input name="quantity" type="number" min="1" max="50" value="1" required></label>
+<label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" required pattern="[0-9+ \-]{10,16}" autocomplete="tel"></label>
+<label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label>Video type<select name="video_type"><option>Vertical (9:16)</option><option>Landscape (16:9)</option><option>Square (1:1)</option></select></label>
+<label>Final video duration<input name="duration" required maxlength="40" placeholder="e.g. 30 seconds"></label>
+<label>Editing requirements<textarea name="requirements" rows="4" required maxlength="2000"></textarea></label>
+<label>Upload raw video (up to 50 MB)<input name="file" type="file" accept="video/*"></label>
+<label>Or Google Drive link<input name="drive_link" type="url" placeholder="https://drive.google.com/..."></label>
+<label>Referred by (optional name and number)<input name="referrer" maxlength="100"></label>
+<div class="price">Estimate: <span id="est"></span></div>
+<button class="btn gold">Submit booking</button>
+<p id="msg" role="status"></p>
+</form></section>
+<section id="contact"><h2>Contact</h2>
+<p>WhatsApp / Phone: <a href="https://wa.me/917400643059">+91 7400643059</a> (<a href="tel:+917400643059">call</a>)<br>
+Instagram: <a href="https://instagram.com/luckyvisuallllll74" target="_blank" rel="noopener">@luckyvisuallllll74</a><br>
+Email: <a href="mailto:luckycarpenter71@gmaip.com">luckycarpenter71@gmaip.com</a></p></section>
+<footer><div class="logo" style="font-size:1.8rem">LUCKY VISUALS</div><p>Every Frame Tells a Story.</p><p>Video Editing | Creative Studio | Visual Excellence.</p><a href="#admin">Studio login</a></footer>
+<a class="btn" id="wa" href="https://wa.me/917400643059" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<section id="admin" hidden><h2>Bookings dashboard</h2><p><a href="#home">Back to website</a></p>
+<form id="login"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn gold">Log in</button></form>
+<p id="amsg"></p><div id="tools" hidden><button class="btn" id="refresh">Refresh</button> <button class="btn" id="logout">Log out</button></div>
+<div class="grid" id="list"></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== EDIT THESE =====
+const SUPABASE_URL = "";   // Supabase project URL
+const SUPABASE_KEY = "";   // anon / publishable key (never the service_role key)
+const PORTFOLIO = {        // paste .mp4 paths or URLs, e.g. "videos/reel1.mp4"
+  "Cinematic Reels":"", "Product Advertisements":"", "Wedding Videos":"",
+  "Business Promotions":"", "YouTube Videos":""
+};
+// ======================
+const SERVICES = [["Basic Instagram Reel",500],["Trending Reel",699],["Cinematic Reel",799],["Business Promotional Reel",999],["Product Advertisement",1499],["Wedding Highlight Reel",1499],["YouTube Video Editing",1499],["Advanced Effects Reel",1999]];
+const $ = s => document.querySelector(s);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const rupees = n => "₹" + n.toLocaleString("en-IN");
+const db = SUPABASE_URL && SUPABASE_KEY && window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const form = $("#form");
+
+// intro
+const endIntro = () => { $("#intro").classList.add("done"); setTimeout(() => $("#intro").hidden = true, 700); };
+for (let n = 0; n < 24; n++) { const p = el("i"); p.style.left = Math.random()*100+"%"; p.style.animationDelay = Math.random()*2+"s"; $("#intro").append(p); }
+$("#skip").onclick = endIntro; setTimeout(endIntro, 3500);
+
+// services
+SERVICES.forEach(([name, price]) => {
+  const c = el("div", "", "card"), b = el("button", "Book Your Video", "btn");
+  b.onclick = () => { form.service.value = name; estimate(); $("#book").scrollIntoView(); };
+  c.append(el("h3", name), el("div", rupees(price), "price"), b); $("#cards").append(c);
+  form.service.add(new Option(name + " – " + rupees(price), name));
+});
+function total() {
+  const [name, price] = SERVICES.find(s => s[0] === form.service.value);
+  const q = Math.max(1, parseInt(form.quantity.value) || 1);
+  return price * (q - (name.includes("Reel") ? Math.floor(q / 11) : 0));
+}
+function estimate() { $("#est").textContent = rupees(total()); }
+form.oninput = estimate; estimate();
+
+Object.entries(PORTFOLIO).forEach(([name, src]) => {
+  const c = el("div", "", "card");
+  if (src) { const v = el("video"); v.src = src; v.controls = true; v.preload = "metadata"; v.playsInline = true; c.append(v); }
+  else c.append(el("div", "▶ Preview coming soon", "ph"));
+  c.append(el("h3", name)); $("#work").append(c);
+});
+
+// booking
+form.onsubmit = async e => {
+  e.preventDefault();
+  const msg = $("#msg"), btn = form.querySelector("button"), d = Object.fromEntries(new FormData(form)), file = form.file.files[0];
+  delete d.file; d.quantity = Number(d.quantity);
+  if (!db) return msg.textContent = "Online booking is not connected yet. Please message us on WhatsApp.";
+  if (!file && !d.drive_link) return msg.textContent = "Upload a video or paste a Google Drive link.";
+  if (d.drive_link && !d.drive_link.startsWith("https://")) return msg.textContent = "The link must start with https://";
+  if (file && file.size > 50*1024*1024) return msg.textContent = "This file is over 50 MB. Paste a Google Drive link instead.";
+  btn.disabled = true; msg.textContent = "Saving your booking. Keep this page open.";
+  try {
+    if (file) {
+      d.file_path = crypto.randomUUID() + "." + (file.name.split(".").pop().replace(/[^a-z0-9]/gi, "") || "mp4");
+      const up = await db.storage.from("raw-videos").upload(d.file_path, file);
+      if (up.error) throw up.error;
+    }
+    const ref = "LV-" + Date.now().toString(36).toUpperCase(), amount = total();
+    const { error } = await db.from("bookings").insert({ ...d, ref });
+    if (error) throw error;
+    const url = "https://wa.me/917400643059?text=" + encodeURIComponent(`Hi LUCKY VISUALS, I have booked a video.\nRef: ${ref}\nName: ${d.name}\nService: ${d.service} x ${d.quantity}\nEstimate: ${rupees(amount)}\nDuration: ${d.duration}`);
+    form.reset(); estimate();
+    msg.textContent = "Booking saved. Reference " + ref + ". ";
+    const a = el("a", "Open WhatsApp"); a.href = url; msg.append(a);
+    location.href = url;
+  } catch (err) { msg.textContent = "Booking was not saved. Try again or message us on WhatsApp."; console.error(err); }
+  btn.disabled = false;
+};
+
+// admin
+async function load() {
+  const list = $("#list"), say = t => $("#amsg").textContent = t;
+  list.textContent = "";
+  if (!db) return say("Add your Supabase URL and key first.");
+  const { data: { session } } = await db.auth.getSession();
+  $("#login").hidden = !!session; $("#tools").hidden = !session;
+  if (!session) return say("");
+  const { data, error } = await db.from("bookings").select("*").order("created_at", { ascending: false });
+  if (error) return say("Could not load bookings.");
+  say(data.length ? data.length + " bookings" : "No bookings visible. Check that this account is in the admins table.");
+  data.forEach(b => {
+    const c = el("div", "", "card"), s = el("select");
+    c.append(el("h3", b.ref + " · " + b.name), el("p", `${b.service} x ${b.quantity} · ${rupees(b.amount)}`), el("p", `${b.whatsapp} · ${b.email}`), el("p", `${b.video_type}, ${b.duration}`), el("p", b.requirements));
+    if (b.referrer) c.append(el("p", `Referred by: ${b.referrer}. 10% = ${rupees(b.amount/10)}, payable once paid`));
+    if (b.drive_link?.startsWith("https://")) { const a = el("a", "Open Drive link"); a.href = b.drive_link; a.target = "_blank"; a.rel = "noopener noreferrer"; c.append(a); }
+    if (b.file_path) { const f = el("button", "Download video", "btn"); f.onclick = async () => { const r = await db.storage.from("raw-videos").createSignedUrl(b.file_path, 600, { download: true }); r.data ? location.href = r.data.signedUrl : say("Could not get the file."); }; c.append(f); }
+    ["New","Accepted","In Editing","Review","Completed","Paid","Cancelled"].forEach(x => s.add(new Option(x)));
+    s.value = b.status;
+    s.onchange = async () => { const r = await db.from("bookings").update({ status: s.value }).eq("id", b.id); say(r.error ? "Status not saved." : "Status saved."); };
+    c.append(s); list.append(c);
+  });
+}
+$("#login").onsubmit = async e => {
+  e.preventDefault(); if (!db) return load();
+  const { error } = await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+  if (error) return $("#amsg").textContent = "Wrong email or password.";
+  e.target.reset(); load();
+};
+$("#refresh").onclick = load;
+$("#logout").onclick = async () => { await db.auth.signOut(); load(); };
+function route() {
+  const admin = location.hash === "#admin";
+  $("#admin").hidden = !admin; $("#site").hidden = admin;
+  if (admin) { $("#intro").hidden = true; load(); }
+}
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
